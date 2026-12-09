@@ -76,7 +76,7 @@ Examine the race between reading and writing, transaction consistency, and the r
 
 ## 9. Next step
 
-Continue with [test engineering](06-test-engineering.md) and [integration idempotency](07-integration-idempotency.md).
+Continue with [test engineering](06-test-engineering.md) and [integration idempotency](../../ru/lessons/07-integration-idempotency.md).
 
 ## 10. Sources
 
