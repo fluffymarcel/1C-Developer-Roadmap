@@ -1,0 +1,1 @@
+1c 1c-enterprise 1c-developer onec bsl agent-skills ai-agents codex claude-code developer-roadmap learning-path socratic-tutor prompt-engineering static-analysis bsl-language-server 1c-edt enterprise-development documentation tutorials mcp
