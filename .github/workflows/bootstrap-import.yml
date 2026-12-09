@@ -1,0 +1,73 @@
+name: Bootstrap roadmap import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/parts/**"
+      - ".github/workflows/bootstrap-import.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout staging commit
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Assemble, verify, and test package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .bootstrap/parts/*.b64 | tr -d '\r\n ' | base64 --decode > /tmp/roadmap.tar.gz
+          echo "71e26b0ed73d0ccd91ee25ba47fc79270d722330239e921b6d3c7cff5d3a271e  /tmp/roadmap.tar.gz" | sha256sum --check
+          python - <<'PY'
+          import tarfile
+          from pathlib import PurePosixPath
+
+          archive = "/tmp/roadmap.tar.gz"
+          with tarfile.open(archive, "r:gz") as package:
+              members = package.getmembers()
+              if len(members) != 74:
+                  raise SystemExit(f"Expected 74 files, got {len(members)}")
+              for member in members:
+                  path = PurePosixPath(member.name)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit(f"Unsafe archive path: {member.name}")
+                  if not member.isfile() and not member.isdir():
+                      raise SystemExit(f"Unexpected archive entry type: {member.name}")
+          PY
+          mkdir -p /tmp/roadmap-package
+          tar -xzf /tmp/roadmap.tar.gz -C /tmp/roadmap-package
+          python /tmp/roadmap-package/scripts/validate_repository.py
+          python /tmp/roadmap-package/scripts/test_repository.py
+
+      - name: Replace staging payload with repository tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a /tmp/roadmap-package/. .
+          rm -rf .bootstrap
+          rm -f .github/workflows/bootstrap-import.yml
+          git diff --check
+          python scripts/validate_repository.py
+          python scripts/test_repository.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No repository changes to commit."
+            exit 0
+          fi
+          git commit -m "Build 1C developer roadmap and agent skills"
+          git push origin HEAD:main
