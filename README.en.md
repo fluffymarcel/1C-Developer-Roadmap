@@ -24,7 +24,7 @@ A learning curriculum, knowledge base, and Agent Skills collection for 1C:Enterp
 |---|---|---|
 | README and learning tracks | Complete | Complete |
 | Practical curriculum overview | Complete | Complete |
-| Ten detailed lessons | 3 of 10 translated | 3 of 10 translated |
+| Ten detailed lessons | 6 of 10 translated | 3 of 10 translated |
 | Agent Skills and evals | Russian source only | Russian source only |
 | Research and technical reports | Russian source only | Russian source only |
 
