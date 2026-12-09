@@ -52,7 +52,7 @@ The [first complete lab](../../labs/stock-control/README.md) contains synthetic 
 
 ## Detailed lessons
 
-[Ten detailed lessons - Russian source versions](../en/LESSONS.md). The lesson translations are a separate task so that technical constraints, references, and version-specific behavior are preserved. The [Agent Skills catalog](../../skills/README.md) is also currently in Russian.
+The first three lessons are translated: [Platform and configuration](lessons/01-platform-vs-configuration.md), [Metadata](lessons/02-metadata-object-model.md), and [Queries](lessons/03-query-grain-and-joins.md). The remaining seven are currently available in the [Russian source version](LESSONS.md). The [Agent Skills catalog](../../skills/README.md) is also currently in Russian.
 
 ## Verification
 
