@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".bootstrap/parts/**"
+      - ".bootstrap/fragments/**"
       - ".github/workflows/bootstrap-import.yml"
 
 permissions:
@@ -29,7 +30,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat .bootstrap/parts/*.b64 | tr -d '\r\n ' | base64 --decode > /tmp/roadmap.tar.gz
+          {
+            cat .bootstrap/fragments/01-*.b64
+            for n in $(seq -w 2 17); do
+              cat ".bootstrap/parts/part-${n}.b64"
+            done
+            cat .bootstrap/fragments/18-*.b64
+            cat .bootstrap/parts/part-19.b64 .bootstrap/parts/part-20.b64
+          } | tr -d '\r\n ' | base64 --decode > /tmp/roadmap.tar.gz
           echo "71e26b0ed73d0ccd91ee25ba47fc79270d722330239e921b6d3c7cff5d3a271e  /tmp/roadmap.tar.gz" | sha256sum --check
           python - <<'PY'
           import tarfile
@@ -39,7 +47,7 @@ jobs:
           with tarfile.open(archive, "r:gz") as package:
               members = package.getmembers()
               if len(members) != 74:
-                  raise SystemExit(f"Expected 74 files, got {len(members)}")
+                  raise SystemExit(f"Expected 74 entries, got {len(members)}")
               for member in members:
                   path = PurePosixPath(member.name)
                   if path.is_absolute() or ".." in path.parts:
