@@ -76,7 +76,7 @@ status: draft
 
 ## 9. Що далі
 
-Перейди до [тестової інженерії](06-test-engineering.md) та [ідемпотентності інтеграцій](07-integration-idempotency.md).
+Перейди до [тестової інженерії](06-test-engineering.md) та [ідемпотентності інтеграцій](../../ru/lessons/07-integration-idempotency.md).
 
 ## 10. Джерела
 
