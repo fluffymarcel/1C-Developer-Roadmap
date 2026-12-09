@@ -50,7 +50,7 @@ def main():
     require(normalized==expected["balances"],"inventory oracle mismatch")
     require({"submitted":len(DATA["shipments"]),"posted":len(posted),"rejected":len(rejected)}==expected["shipments"],"shipment summary mismatch")
     race=DATA["concurrency"]; opening=int(race["opening"]); amounts=[int(x) for x in race["requests"]]
-    require(len(amounts)==2 and max(amounts)>opening,"invalid concurrency example")
+    require(len(amounts)==2 and sum(amounts)>opening,"invalid concurrency example")
     require(race["expected_posted"]==1 and race["expected_rejected"]==1,"one competing request must post and one reject")
     require(sorted(race["possible_closing"])==sorted([opening-min(amounts),opening-max(amounts)]),"wrong concurrency ending balances")
     ledger={}; outcomes=[]
