@@ -70,12 +70,20 @@ class RepositorySmokeTests(unittest.TestCase):
             run=subprocess.run([PY,str(ROOT/'scripts/install_skills.py'),'--agent','codex','--target',td,'--skill','missing-skill'],cwd=ROOT,text=True,capture_output=True)
             self.assertEqual(run.returncode,2)
 
-    def test_topics_count(self):
+    def test_language_entrypoints_and_readme_switcher(self):
         readme=(ROOT/'README.md').read_text(encoding='utf-8')
-        line=next(x for x in readme.splitlines() if x.startswith('`1c`'))
-        topics=[x.strip().strip('`') for x in line.split('·')]
-        self.assertEqual(len(topics),20)
-        self.assertEqual(len(set(topics)),20)
+        self.assertIn('README.uk.md', readme)
+        self.assertIn('README.en.md', readme)
+        self.assertNotIn('GitHub Topics', readme)
+        for path in ('README.md','README.uk.md','README.en.md'):
+            self.assertTrue((ROOT/path).is_file(), path)
+        for language in ('uk','en'):
+            self.assertTrue((ROOT/'docs'/language/'README.md').is_file())
+
+    def test_first_stock_lab_oracle(self):
+        run=subprocess.run([PY,str(ROOT/'scripts/test_labs.py')],cwd=ROOT,text=True,capture_output=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertIn('Lab fixtures: PASS',run.stdout)
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

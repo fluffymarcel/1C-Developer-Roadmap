@@ -1,0 +1,10 @@
+{
+ "products":[{"sku":"P-001","name":"Кабель USB-C","unit":"pcs"},{"sku":"P-002","name":"Беспроводная мышь","unit":"pcs"},{"sku":"P-003","name":"Монитор 27","unit":"pcs"}],
+ "warehouses":[{"code":"WH-01","name":"Центральный склад"}],
+ "opening":[{"sku":"P-001","warehouse":"WH-01","quantity":10,"date":"2026-01-01"},{"sku":"P-002","warehouse":"WH-01","quantity":4,"date":"2026-01-01"},{"sku":"P-003","warehouse":"WH-01","quantity":0,"date":"2026-01-01"}],
+ "receipts":[{"id":"REC-001","date":"2026-01-02","sku":"P-001","warehouse":"WH-01","quantity":3},{"id":"REC-002","date":"2026-01-02","sku":"P-002","warehouse":"WH-01","quantity":2}],
+ "shipments":[{"id":"SHIP-001","date":"2026-01-03","sku":"P-001","warehouse":"WH-01","quantity":7},{"id":"SHIP-002","date":"2026-01-03","sku":"P-002","warehouse":"WH-01","quantity":4},{"id":"SHIP-003","date":"2026-01-03","sku":"P-003","warehouse":"WH-01","quantity":1}],
+ "expected":{"as_of":"2026-01-03","balances":[{"sku":"P-001","warehouse":"WH-01","opening":10,"receipts":3,"posted":7,"rejected":0,"closing":6},{"sku":"P-002","warehouse":"WH-01","opening":4,"receipts":2,"posted":4,"rejected":0,"closing":2},{"sku":"P-003","warehouse":"WH-01","opening":0,"receipts":0,"posted":0,"rejected":1,"closing":0}],"shipments":{"submitted":3,"posted":2,"rejected":1}},
+ "concurrency":{"opening":10,"requests":[7,6],"expected_posted":1,"expected_rejected":1,"possible_closing":[3,4]},
+ "idempotency":[{"key":"partner-a:1001","payload":{"order":"1001","qty":2},"expected":"CREATE"},{"key":"partner-a:1001","payload":{"order":"1001","qty":2},"expected":"REPLAY"},{"key":"partner-a:1001","payload":{"order":"1001","qty":99},"expected":"CONFLICT"}]
+}

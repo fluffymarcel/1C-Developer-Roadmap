@@ -24,5 +24,8 @@ jobs:
       - name: Validate Agent Skills and repository structure
         run: python scripts/validate_repository.py
 
+      - name: Validate warehouse lab fixtures
+        run: python scripts/test_labs.py
+
       - name: Run installer and repository tests
         run: python scripts/test_repository.py
