@@ -52,7 +52,7 @@ The [first complete lab](../../labs/stock-control/README.md) contains synthetic 
 
 ## Detailed lessons
 
-The first six lessons are translated: [Platform](lessons/01-platform-vs-configuration.md), [Metadata](lessons/02-metadata-object-model.md), [Queries](lessons/03-query-grain-and-joins.md), [BSL](lessons/04-bsl-module-context.md), [Transactions](lessons/05-transactions-locks.md), and [Testing](lessons/06-test-engineering.md). The remaining four are currently available in the [Russian source version](LESSONS.md). The [Agent Skills catalog](../../skills/README.md) is also currently in Russian.
+All ten detailed lessons are now translated into English. See the [lesson index](LESSONS.md): platform, metadata, queries, BSL, transactions, testing, integrations, extensions, performance, and security. The [Agent Skills catalog](../../skills/README.md) is also currently in Russian.
 
 ## Verification
 

@@ -52,7 +52,7 @@
 
 ## Детальні уроки
 
-Перші шість уроків перекладені: [Платформа](lessons/01-platform-vs-configuration.md), [Метадані](lessons/02-metadata-object-model.md), [Запити](lessons/03-query-grain-and-joins.md), [BSL](lessons/04-bsl-module-context.md), [Транзакції](lessons/05-transactions-locks.md) і [Тестування](lessons/06-test-engineering.md). Решта чотири поки що доступні [російською](LESSONS.md). [Каталог Agent Skills](../../skills/README.md) також поки що російською.
+Усі десять уроків перекладені українською. [Відкрити індекс уроків](LESSONS.md): платформа, метадані, запити, BSL, транзакції, тестування, інтеграції, розширення, продуктивність і безпека. [Каталог Agent Skills](../../skills/README.md) також поки що російською.
 
 ## Як перевіряти результат
 

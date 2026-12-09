@@ -2,7 +2,7 @@
 
 [🇷🇺 Русский](../../README.md) · [🇺🇦 Українська](../../README.uk.md) · [🇬🇧 English](../../README.en.md)
 
-The first six lessons are translated into English. The remaining four are linked to their Russian source versions. Translations preserve 1C terminology, version constraints, examples, and references.
+All ten detailed lessons are translated into English. The links below open the localized pages; the Russian originals remain available in the source-language section of the repository.
 
 1. [Platform, configuration, and infobase](lessons/01-platform-vs-configuration.md)
 2. [Metadata object model](lessons/02-metadata-object-model.md)
@@ -10,7 +10,7 @@ The first six lessons are translated into English. The remaining four are linked
 4. [BSL module types and execution context](lessons/04-bsl-module-context.md)
 5. [Transactions, locks, and reposting](lessons/05-transactions-locks.md)
 6. [Testing and reproducible results](lessons/06-test-engineering.md)
-7. [Integrations, timeouts, and idempotency](../ru/lessons/07-integration-idempotency.md)
-8. [Extensions and a safe lifecycle](../ru/lessons/08-extension-lifecycle.md)
-9. [Performance and diagnostics](../ru/lessons/09-performance-diagnostics.md)
-10. [Security and access rights](../ru/lessons/10-security-and-access.md)
+7. [Integrations, timeouts, and idempotency](lessons/07-integration-idempotency.md)
+8. [Extensions and a safe lifecycle](lessons/08-extension-lifecycle.md)
+9. [Performance and diagnostics](lessons/09-performance-diagnostics.md)
+10. [Security and access rights](lessons/10-security-and-access.md)
