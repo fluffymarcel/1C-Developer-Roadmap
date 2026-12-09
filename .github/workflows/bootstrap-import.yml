@@ -13,7 +13,6 @@ permissions:
 
 jobs:
   import:
-    if: hashFiles('.bootstrap/parts/part-01.b64') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -22,12 +21,25 @@ jobs:
         with:
           ref: main
 
+      - name: Check staged package
+        id: guard
+        shell: bash
+        run: |
+          if [[ -f .bootstrap/parts/part-01.b64 ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "No staging payload remains; skipping import."
+          fi
+
       - name: Set up Python
+        if: steps.guard.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
       - name: Assemble, verify, and test package
+        if: steps.guard.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -62,6 +74,7 @@ jobs:
           python /tmp/roadmap-package/scripts/test_repository.py
 
       - name: Replace staging payload with repository tree
+        if: steps.guard.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
