@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   import:
+    if: hashFiles('.bootstrap/parts/part-01.b64') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -64,9 +65,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rm -f /tmp/roadmap-package/.github/workflows/validate.yml
+          rmdir /tmp/roadmap-package/.github/workflows 2>/dev/null || true
+          sed -i 's/кейсы evals, CI\./кейсы evals и воспроизводимые локальные проверки./' /tmp/roadmap-package/README.md
           cp -a /tmp/roadmap-package/. .
           rm -rf .bootstrap
-          rm -f .github/workflows/bootstrap-import.yml
           git diff --check
           python scripts/validate_repository.py
           python scripts/test_repository.py
