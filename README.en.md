@@ -15,8 +15,8 @@ A learning curriculum, knowledge base, and Agent Skills collection for 1C:Enterp
 ## What is included
 - Three learning levels with exercises and knowledge checks.
 - An end-to-end requests and warehouse accounting project.
-- 15 Agent Skills for Codex and Claude Code; canonical skill files are currently in Russian.
-- Structural validation, eval scenarios, an installer, and GitHub Actions CI.
+- Agent Skills for Codex and Claude Code are maintained separately in the [1C-Agent-Skills repository](https://github.com/fluffymarcel/1C-Agent-Skills).
+- Practical labs, source references, and GitHub Actions CI.
 - Version discipline: unverified claims are not presented as facts.
 
 ## Translation status
@@ -24,10 +24,9 @@ A learning curriculum, knowledge base, and Agent Skills collection for 1C:Enterp
 |---|---|---|
 | README and learning tracks | Complete | Complete |
 | Practical curriculum overview | Complete | Complete |
-| Ten detailed lessons | 10 of 10 translated | 3 of 10 translated |
-| Agent Skills and evals | Russian source only | Russian source only |
-| Research and technical reports | Russian source only | Russian source only |
+| Ten detailed lessons | 10 of 10 translated | 10 of 10 translated |
+| Agent Skills | [Separate repository](https://github.com/fluffymarcel/1C-Agent-Skills) | [Separate repository](https://github.com/fluffymarcel/1C-Agent-Skills) |
 
 [The first warehouse lab](labs/stock-control/README.md) includes synthetic data and expected results. Its validator does not execute the 1C platform.
 
-Separate licenses for code and educational content have not yet been approved.
+
