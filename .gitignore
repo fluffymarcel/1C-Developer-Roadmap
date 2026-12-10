@@ -2,8 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .cache/
-.agents/
-.claude/
 *.log
 .DS_Store
 Thumbs.db
