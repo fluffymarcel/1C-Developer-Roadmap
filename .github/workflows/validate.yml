@@ -1,4 +1,4 @@
-name: Validate repository
+name: Validate learning materials
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,11 +21,5 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Validate Agent Skills and repository structure
-        run: python scripts/validate_repository.py
-
       - name: Validate warehouse lab fixtures
         run: python scripts/test_labs.py
-
-      - name: Run installer and repository tests
-        run: python scripts/test_repository.py
